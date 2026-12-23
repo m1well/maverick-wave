@@ -20,8 +20,6 @@
     cursor: pointer;
     margin-top: spacing('2');
 
-    @include focus-ring;
-
     &::-webkit-slider-thumb {
       -webkit-appearance: none;
       width: spacing('5');

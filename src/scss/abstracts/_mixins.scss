@@ -100,16 +100,6 @@
     );
 }
 
-// Both spellings: `mw-active` is documented, plain `active` is what older markup
-// carries, and a state toggled off in one must not stay lit in the other.
-// $suffix qualifies the state, e.g. `@include active(':not(:disabled)')`.
-@mixin active($suffix: '') {
-  &.mw-active#{$suffix},
-  &.active#{$suffix} {
-    @content;
-  }
-}
-
 // Out of sight, still read by a screen reader
 @mixin visually-hidden {
   position: absolute;
@@ -365,8 +355,19 @@ $_corner-opaque: 55%;
 $_corner-pull-x: 2.36;
 $_corner-pull-y: 0.55;
 
-@function _pulled($reach, $share) {
-  @return calc(#{$reach} * (1 + var(--mw-corner-pull, 0) * #{$share}));
+// The gradient both marks are cut out of, reading the --_reach they set
+@function _corner-mask($at) {
+  @return radial-gradient(
+    ellipse
+      calc(
+        var(--_reach) * #{$_corner-stretch} *
+          (1 + var(--mw-corner-pull, 0) * #{$_corner-pull-x})
+      )
+      calc(var(--_reach) * (1 + var(--mw-corner-pull, 0) * #{$_corner-pull-y}))
+      at #{$at},
+    #000 $_corner-opaque,
+    transparent 100%
+  );
 }
 
 // `surface(0)` is the natural way to say "no border to subtract", but a unitless
@@ -401,14 +402,9 @@ $_corner-pull-y: 0.55;
   pointer-events: none;
   border: 1.5px solid var(--mw-corner-accent);
   border-radius: $r;
-  $reach: max(18px, calc(#{radius('md')} * 2.2));
+  --_reach: max(18px, calc(#{radius('md')} * 2.2));
 
-  mask-image: radial-gradient(
-    ellipse _pulled(calc(#{$reach} * #{$_corner-stretch}), $_corner-pull-x)
-      _pulled($reach, $_corner-pull-y) at 100% 0,
-    #000 $_corner-opaque,
-    transparent 100%
-  );
+  mask-image: _corner-mask(100% 0);
 }
 
 // The arc alone, for a variant that redraws it without restating the shape.
@@ -435,7 +431,7 @@ $_corner-pull-y: 0.55;
   // circle and the accent vanished on every surface at once - the one setting
   // where the framework has least else left to recognise it by. At zero radius
   // there is no curve to trace and the 22px run reads as a bracket instead.
-  $reach: max(22px, calc(#{$round} * 1.8));
+  --_reach: max(22px, calc(#{$round} * 1.8));
   // An ellipse and not a circle: with equal reach on both axes the arc reads as
   // a quarter circle, and the mark looks like a corner radius someone forgot to
   // finish. Half again as far along the horizontal gives it a direction - it
@@ -444,18 +440,8 @@ $_corner-pull-y: 0.55;
   // The stop is a percentage here where the circle could take a length: on an
   // ellipse a length would be measured along one axis only and the fade would
   // start at different points on the two. The default sits where $round fell.
-  $reach-x: _pulled(calc(#{$reach} * #{$_corner-stretch}), $_corner-pull-x);
-  $reach-y: _pulled($reach, $_corner-pull-y);
-  $top: radial-gradient(
-    ellipse $reach-x $reach-y at 100% 0,
-    #000 $_corner-opaque,
-    transparent 100%
-  );
-  $bottom: radial-gradient(
-    ellipse $reach-x $reach-y at 0 100%,
-    #000 $_corner-opaque,
-    transparent 100%
-  );
+  $top: _corner-mask(100% 0);
+  $bottom: _corner-mask(0 100%);
 
   content: '';
   position: absolute;

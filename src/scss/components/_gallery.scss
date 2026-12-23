@@ -79,8 +79,6 @@
         background: rgb(0 0 0 / 85%);
       }
 
-      @include focus-ring;
-
       &-prev {
         left: spacing('4');
       }
@@ -122,7 +120,6 @@
       transition: var(--mw-transition-fast);
 
       @include tappable;
-      @include focus-ring;
 
       &.mw-active {
         transform: scale(1.5);

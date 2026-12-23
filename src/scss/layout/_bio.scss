@@ -165,7 +165,6 @@
     text-decoration: none;
     transition: var(--mw-transition);
 
-    @include focus-ring;
     @include tappable;
 
     &:hover {

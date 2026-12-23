@@ -261,8 +261,6 @@
       color: var(--mw-primary-accent-text-color);
     }
 
-    @include focus-ring;
-
     &:disabled {
       opacity: 0.35;
       cursor: not-allowed;

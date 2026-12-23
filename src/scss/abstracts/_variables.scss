@@ -94,7 +94,7 @@ $shadow-cast-dark: 0.3 !default;
 // Near (contact) and far (ambient) opacity. The dark theme's far layer is a light
 // rim, so it stays low - a glow carries further than a shadow at the same alpha.
 $shadow-near-dark: 68% !default;
-$shadow-far-dark: 16% !default;
+$shadow-far-dark: 9% !default;
 $shadow-near-light: 21% !default;
 $shadow-far-light: 14% !default;
 
@@ -460,6 +460,13 @@ $light-theme-colors: map.merge(
   _chart-colors('light', $chart-series-light, $chart-other-light)
 );
 
+// The hairline around a surface. Half strength on paper, where the shadow already
+// draws the edge - a field keeps the full tone, its border is all it has.
+$surface-border: light-dark(
+  color-mix(in srgb, var(--mw-border) var(--_hairline, 50%), transparent),
+  var(--mw-border)
+);
+
 // The elevation ramp, shared by both themes - see elevation(). A component names
 // a level instead of inventing another `0 5px 9px`.
 // Emitted as --mw-<key>.
@@ -503,8 +510,8 @@ $header-island-side: 6px;
 // How far the island reaches past the page container on either side: room for
 // the links, at the price of the logo standing that much left of the text below it
 $header-island-reach: 5px;
-// The flat bar under mw-header-bar, at the height it had before the island
-$header-bar-height: 62px;
+// The flat bar under mw-header-bar
+$header-bar-height: 52px;
 
 // Here and not next to the typography rules, because this is the file
 // `@use 'main' with (...)` configures. No font is bundled.

@@ -255,7 +255,8 @@ $float-edge: (0 0 0 1px rgb(255 255 255 / 0.22), 0 4px 14px rgb(0 0 0 / 0.4));
       top: 0;
       left: 0;
       right: 0;
-      min-height: var(--mw-header-height);
+      // As high as the island plus the status bar, without the gap above it
+      min-height: calc(var(--mw-header-height) - var(--mw-header-inset));
       padding-top: calc(#{spacing('2')} + env(safe-area-inset-top, 0px));
       // Percentages of the viewport here, so the content box is the page
       // container in both states and the logo does not move sideways
@@ -278,6 +279,7 @@ $float-edge: (0 0 0 1px rgb(255 255 255 / 0.22), 0 4px 14px rgb(0 0 0 / 0.4));
 
   @keyframes mw-announcement-dock {
     from {
+      top: calc(var(--mw-header-height) - var(--mw-header-inset) - 1px);
       left: 0;
       right: 0;
       border-radius: 0;

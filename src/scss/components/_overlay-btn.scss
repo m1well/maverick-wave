@@ -18,7 +18,6 @@
     cursor: pointer;
     transition: var(--mw-transition-fast);
     @include tappable;
-    @include focus-ring;
 
     svg {
       width: 1.375rem;

@@ -139,10 +139,10 @@
     }
 
     > .mw-faq-item {
-      border: 1px solid var(--mw-border);
       background: var(--mw-card-background);
       box-shadow: var(--mw-elevation-1);
       @include surface;
+      border: 1px solid $surface-border;
       transition:
         border-color var(--mw-duration-base) var(--mw-ease-out),
         box-shadow var(--mw-duration-base) var(--mw-ease-out);

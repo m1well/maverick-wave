@@ -4,7 +4,7 @@
   // The text that goes on after "read more". What stands before the body is
   // always visible; the body opens like an accordion panel.
   @mixin _open {
-    @include active {
+    &.mw-active {
       @content;
     }
 

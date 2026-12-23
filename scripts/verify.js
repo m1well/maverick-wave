@@ -9,7 +9,7 @@
  *   4. the committed root release files match a fresh build   (--release)
  *   5. the CDN version pinned in the docs matches package.json (--release)
  *   6. no `animation:` shorthand in a file that uses a scroll timeline
- *   7. every built bundle is main.js
+ *   7. every built script is the one its name says
  *   8. every link between the showcase pages lands on an id that exists
  *
  * 4 and 5 describe the release state, which release.sh produces on the release
@@ -26,11 +26,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const CSS = path.join(ROOT, 'dist', 'maverick-wave.min.css');
+const BUNDLES = ['maverick-wave', 'maverick-wave-occasions'];
 // The showcase and every page built with it - the demo decks in dist/decks/
 // are pages of their own
 const HTML_FILES = filesWithExt(path.join(ROOT, 'dist'), '.html');
-const JS = path.join(ROOT, 'src', 'js', 'main.js');
 
 // Everything that documents classes: every markdown file of the maverick-wave
 // skill. Collected by walking the tree, so a new reference or example file is
@@ -68,7 +67,11 @@ function filesWithExt(dir, ext) {
 const errors = [];
 const warnings = [];
 
-const css = read(CSS);
+const css = BUNDLES.map((name) =>
+  read(path.join(ROOT, 'dist', `${name}.min.css`))
+)
+  .filter(Boolean)
+  .join('\n');
 const html = HTML_FILES.map(read).filter(Boolean).join('\n');
 if (!css || !read(path.join(ROOT, 'dist', 'index.html'))) {
   console.error(
@@ -76,7 +79,9 @@ if (!css || !read(path.join(ROOT, 'dist', 'index.html'))) {
   );
   process.exit(1);
 }
-const js = read(JS) || '';
+const js = filesWithExt(path.join(ROOT, 'src', 'js'), '.js')
+  .map(read)
+  .join('\n');
 // The YAML frontmatter of a skill is metadata, not documentation - its
 // `name: mw-maverick-wave` would otherwise be reported as a missing class.
 const stripFrontmatter = (md) => md.replace(/^---\n[\s\S]*?\n---\n/, '');
@@ -160,7 +165,7 @@ for (const [c, where] of [...classesInMarkup].sort()) {
 // got committed - this check stops the release instead.
 
 for (const f of RELEASE
-  ? ['maverick-wave.min.css', 'maverick-wave.min.js']
+  ? BUNDLES.flatMap((name) => [`${name}.min.css`, `${name}.min.js`])
   : []) {
   const p = path.join(ROOT, f);
   if (!fs.existsSync(p) || fs.statSync(p).size === 0) {
@@ -235,14 +240,17 @@ for (const f of filesWithExt(path.join(ROOT, 'src', 'scss'), '.scss')) {
   }
 }
 
-// --- 7: the bundle is main.js ---------------------------------------------
+// --- 7: each script bundle is what its name says ---------------------------
 // 5.34.0 shipped the occasions head script as maverick-wave.min.js - a build
 // glob picked up both files and the second overwrote the first.
 
-for (const f of ['dist/maverick-wave.min.js', 'maverick-wave.min.js']) {
-  const bundle = read(path.join(ROOT, f));
-  if (bundle !== null && !/MaverickWave\s*=/.test(bundle)) {
-    errors.push(`${f} does not define window.MaverickWave - it is not main.js`);
+for (const name of BUNDLES) {
+  const isMain = name === 'maverick-wave';
+  for (const f of [`dist/${name}.min.js`, `${name}.min.js`]) {
+    const bundle = read(path.join(ROOT, f));
+    if (bundle !== null && /\.MaverickWave\s*=/.test(bundle) !== isMain) {
+      errors.push(`${f} is not built from ${isMain ? 'main' : 'occasions'}.js`);
+    }
   }
 }
 

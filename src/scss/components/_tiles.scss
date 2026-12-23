@@ -22,10 +22,10 @@
     container: mw-tile / inline-size;
     background: var(--mw-card-background);
     @include surface;
+    border: 1px solid $surface-border;
     padding: spacing('4');
     box-shadow: var(--mw-elevation-2);
     transition: var(--mw-transition);
-    border: 1px solid var(--mw-border);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -249,7 +249,6 @@
     text-align: inherit;
     text-decoration: none;
 
-    @include focus-ring;
     @include tappable;
   }
 

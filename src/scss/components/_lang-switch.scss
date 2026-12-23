@@ -21,7 +21,6 @@
       color: var(--mw-text-color);
       transition: var(--mw-transition);
       @include tappable;
-      @include focus-ring;
     }
 
     // Open looks the same as hovered - the menu below is what says it is open
@@ -69,8 +68,7 @@
     visibility: hidden;
   }
 
-  .mw-lang-switch .mw-dropdown-item.mw-active .mw-lang-switch-check,
-  .mw-lang-switch .mw-dropdown-item.active .mw-lang-switch-check {
+  .mw-lang-switch .mw-dropdown-item.mw-active .mw-lang-switch-check {
     visibility: visible;
   }
 

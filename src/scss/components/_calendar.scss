@@ -24,8 +24,8 @@
     display: block;
     padding: spacing('4') spacing('3');
     background: var(--mw-card-background);
-    border: 1px solid var(--mw-border);
     @include surface;
+    border: 1px solid $surface-border;
     box-shadow: var(--mw-elevation-2);
   }
 

@@ -63,7 +63,6 @@
             color: var(--mw-text-muted-color);
             text-decoration: none;
             padding-bottom: 2px;
-            @include focus-ring;
 
             // Always drawn, unlike the navbar's: a footer link sits in a list of
             // them and needs to read as a link without being pointed at first
@@ -121,7 +120,6 @@
         border: 1px solid var(--mw-border-accent);
         box-shadow: var(--mw-elevation-3);
         text-decoration: none;
-        @include focus-ring;
 
         &:hover {
           background: var(--mw-primary-color);
@@ -202,7 +200,6 @@
           transparent
         );
         text-underline-offset: 0.25em;
-        @include focus-ring;
 
         &:hover {
           color: var(--mw-primary-text-color);

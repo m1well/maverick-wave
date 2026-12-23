@@ -3,7 +3,7 @@
 @layer mw.components {
   // aria-selected carries the same state, for a tablist an application renders
   @mixin _selected {
-    @include active {
+    &.mw-active {
       @content;
     }
 
@@ -59,7 +59,6 @@
 
       @include media-down('sm') {
         flex-wrap: nowrap;
-        -webkit-overflow-scrolling: touch;
         &::-webkit-scrollbar {
           display: none;
         }
@@ -116,8 +115,7 @@
     // A 1px bar scaled to width, not a bar whose width is set: scaleX runs on the
     // compositor, `width` relayouts the strip on every frame of the slide.
     &-nav[data-mw-tabs-marker] {
-      .mw-tabs-nav-item.mw-active,
-      .mw-tabs-nav-item.active {
+      .mw-tabs-nav-item.mw-active {
         border-bottom-color: transparent;
       }
 
@@ -145,7 +143,7 @@
     &-panel {
       display: none;
 
-      @include active() {
+      &.mw-active {
         display: block;
         // 1.1s to reveal a tab panel means a second of blank space after every
         // click. A panel switch is a state change, not an entrance.
@@ -215,8 +213,7 @@
       // to CSS, which is what lets the strip flip back to horizontal below 'sm'
       // without the script knowing that a breakpoint exists.
       .mw-tabs-nav[data-mw-tabs-marker] {
-        .mw-tabs-nav-item.mw-active,
-        .mw-tabs-nav-item.active {
+        .mw-tabs-nav-item.mw-active {
           border-right-color: transparent;
         }
 
@@ -233,8 +230,7 @@
         }
 
         @include media-down('sm') {
-          .mw-tabs-nav-item.mw-active,
-          .mw-tabs-nav-item.active {
+          .mw-tabs-nav-item.mw-active {
             border-bottom-color: transparent;
           }
 
@@ -277,8 +273,7 @@
           display: none;
         }
 
-        .mw-tabs-nav-item.mw-active,
-        .mw-tabs-nav-item.active {
+        .mw-tabs-nav-item.mw-active {
           border-bottom-color: var(--mw-border-accent);
         }
       }
@@ -314,13 +309,12 @@
       background: Highlight;
     }
 
-    .mw-tabs-nav-item:is(.mw-active, .active, [aria-selected='true']) {
+    .mw-tabs-nav-item:is(.mw-active, [aria-selected='true']) {
       text-decoration: underline 2px;
       text-underline-offset: 0.35em;
     }
 
-    .mw-tabs-pills
-      .mw-tabs-nav-item:is(.mw-active, .active, [aria-selected='true']) {
+    .mw-tabs-pills .mw-tabs-nav-item:is(.mw-active, [aria-selected='true']) {
       forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;

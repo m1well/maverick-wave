@@ -8,20 +8,12 @@ const autoprefixer = require('autoprefixer');
 // selectors without an error. cssnano runs in the postcss pass that is already
 // here and understands them.
 const cssnano = require('cssnano');
-// postcss-calc cannot lex relative color syntax - `calc(l * 0.85)` inside
-// `oklch(from ...)` makes it log a parse error per declaration. It leaves the
-// value alone, so the output was always correct, but the noise buried real
-// build errors. Switching it off leaves ten calc() terms unfolded
-// (`calc(500px - 1.5rem - 2px)` stays as written), worth about 100 bytes across
-// the whole file - cheaper than a build log nobody reads.
-const cssnanoPreset = ['default', { calc: false }];
 const terser = require('gulp-terser');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const rename = require('gulp-rename');
-const through = require('through2');
-const { deleteAsync } = require('del');
+const { Transform } = require('stream');
 
 // Paths
 const paths = {
@@ -29,12 +21,20 @@ const paths = {
   src: 'src',
   dist: 'dist',
   scss: 'src/scss/**/*.scss',
+  // Not the glob: main-lean.scss is an entry for consumers, not a bundle
+  scssEntries: ['src/scss/main.scss', 'src/scss/occasions.scss'],
   html: '*.html',
   decks: 'src/decks/*.html',
   examples: 'src/examples/*.html',
-  js: 'src/js/main.js',
+  js: ['src/js/main.js', 'src/js/occasions.js'],
   assets: 'src/assets/**/*',
 };
+
+// main -> maverick-wave.min.css, occasions -> maverick-wave-occasions.min.css
+function bundleName(file) {
+  const suffix = file.basename === 'main' ? '' : `-${file.basename}`;
+  file.basename = `maverick-wave${suffix}.min`;
+}
 
 function convertDateFormat(dateStr) {
   // Use regex to match day, month, and year
@@ -67,38 +67,25 @@ gulp.task('html', function () {
 });
 
 // Process SCSS files
-gulp.task('scss-build', function () {
-  return gulp
-    .src(paths.scss)
+const buildCss = (target) => () =>
+  gulp
+    .src(paths.scssEntries)
     .pipe(sass().on('error', sass.logError))
-    .pipe(postcss([autoprefixer(), cssnano({ preset: cssnanoPreset })]))
-    .pipe(rename('maverick-wave.min.css'))
-    .pipe(gulp.dest(path.join(paths.dist)));
-});
-gulp.task('scss-release', function () {
-  return gulp
-    .src(paths.scss)
-    .pipe(sass().on('error', sass.logError))
-    .pipe(postcss([autoprefixer(), cssnano({ preset: cssnanoPreset })]))
-    .pipe(rename('maverick-wave.min.css'))
-    .pipe(gulp.dest(path.join(paths.root)));
-});
+    .pipe(postcss([autoprefixer(), cssnano()]))
+    .pipe(rename(bundleName))
+    .pipe(gulp.dest(target));
+gulp.task('scss-build', buildCss(paths.dist));
+gulp.task('scss-release', buildCss(paths.root));
 
 // Copy JavaScript files
-gulp.task('js-build', function () {
-  return gulp
+const buildJs = (target) => () =>
+  gulp
     .src(paths.js)
     .pipe(terser())
-    .pipe(rename('maverick-wave.min.js'))
-    .pipe(gulp.dest(path.join(paths.dist)));
-});
-gulp.task('js-release', function () {
-  return gulp
-    .src(paths.js)
-    .pipe(terser())
-    .pipe(rename('maverick-wave.min.js'))
-    .pipe(gulp.dest(path.join(paths.root)));
-});
+    .pipe(rename(bundleName))
+    .pipe(gulp.dest(target));
+gulp.task('js-build', buildJs(paths.dist));
+gulp.task('js-release', buildJs(paths.root));
 
 // Copy assets
 gulp.task('assets', function () {
@@ -114,14 +101,18 @@ gulp.task('inject-build-info', function () {
 
   // The version alone missed every build between two releases: a browser kept
   // the script of the last release and a new component did nothing
-  const assetHash = crypto
-    .createHash('sha256')
-    .update(fs.readFileSync(path.join(paths.dist, 'maverick-wave.min.css')))
-    .update(fs.readFileSync(path.join(paths.dist, 'maverick-wave.min.js')))
-    .update(fs.readFileSync(path.join(paths.dist, 'showcase.css')))
-    .update(fs.readFileSync(path.join(paths.dist, 'showcase.js')))
-    .digest('hex')
-    .slice(0, 10);
+  const hash = crypto.createHash('sha256');
+  for (const file of [
+    'maverick-wave.min.css',
+    'maverick-wave.min.js',
+    'maverick-wave-occasions.min.css',
+    'maverick-wave-occasions.min.js',
+    'showcase.css',
+    'showcase.js',
+  ]) {
+    hash.update(fs.readFileSync(path.join(paths.dist, file)));
+  }
+  const assetHash = hash.digest('hex').slice(0, 10);
 
   // Create build info object
   const buildInfo = {
@@ -131,27 +122,22 @@ gulp.task('inject-build-info', function () {
   };
 
   // Create a custom transform stream to inject build info
-  const injectBuildInfo = through.obj(function (file, enc, cb) {
-    if (file.isBuffer()) {
-      let contents = file.contents.toString();
+  const injectBuildInfo = new Transform({
+    objectMode: true,
+    transform(file, enc, cb) {
+      if (file.isBuffer()) {
+        const contents = file.contents
+          .toString()
+          .replaceAll('{{ASSET_HASH}}', assetHash)
+          .replaceAll('{{VERSION}}', buildInfo.version)
+          .replaceAll('{{LAST_BUILD_DATE}}', buildInfo.buildDate)
+          .replaceAll('{{LAST_BUILD_YEAR}}', buildInfo.buildDate.slice(0, 4));
 
-      // Replace placeholders with actual values
-      contents = contents.replace(/\{\{ASSET_HASH\}\}/g, assetHash);
-      contents = contents.replace(/\{\{VERSION\}\}/g, buildInfo.version);
-      contents = contents.replace(
-        /\{\{LAST_BUILD_DATE\}\}/g,
-        buildInfo.buildDate
-      );
-      contents = contents.replace(
-        /\{\{LAST_BUILD_YEAR\}\}/g,
-        buildInfo.buildDate.slice(0, 4)
-      );
+        file.contents = Buffer.from(contents);
+      }
 
-      file.contents = Buffer.from(contents);
-    }
-
-    this.push(file);
-    cb();
+      cb(null, file);
+    },
   });
 
   return gulp
@@ -164,7 +150,7 @@ gulp.task('inject-build-info', function () {
 // release artifacts - deleting them here once shipped a broken npm package
 // (4.22.0) because a plain build before publish wiped them.
 gulp.task('clean', async function () {
-  await deleteAsync(['dist'], { force: true });
+  fs.rmSync(paths.dist, { recursive: true, force: true });
 });
 
 // Watch for changes

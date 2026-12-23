@@ -282,7 +282,6 @@
     justify-content: center;
     color: var(--mw-text-color);
     transition: var(--mw-transition-fast);
-    @include focus-ring;
     @include tappable;
 
     &:hover {

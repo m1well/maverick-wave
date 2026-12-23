@@ -196,8 +196,7 @@
     }
 
     // Active step
-    &-step.mw-active &-date-container,
-    &-step.active &-date-container {
+    &-step.mw-active &-date-container {
       background: var(--mw-primary-color);
       border-color: var(--mw-primary-text-color);
       transform: scale(1.1);
@@ -230,8 +229,7 @@
         left: -22px;
       }
 
-      &-step.mw-active &-date-container,
-      &-step.active &-date-container {
+      &-step.mw-active &-date-container {
         transform: scale(1.05);
       }
 
@@ -345,8 +343,7 @@
     }
 
     // Active step
-    &-step.mw-active &-date,
-    &-step.active &-date {
+    &-step.mw-active &-date {
       background: var(--mw-primary-color);
       color: var(--mw-primary-accent-text-color);
       transform: scale(1.1);
@@ -475,9 +472,8 @@
       background: CanvasText;
     }
 
-    .mw-timeline-big-step:is(.mw-active, .active)
-      .mw-timeline-big-date-container,
-    .mw-timeline-simple-step:is(.mw-active, .active) .mw-timeline-simple-date {
+    .mw-timeline-big-step.mw-active .mw-timeline-big-date-container,
+    .mw-timeline-simple-step.mw-active .mw-timeline-simple-date {
       forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;
