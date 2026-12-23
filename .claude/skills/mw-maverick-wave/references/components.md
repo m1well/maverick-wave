@@ -1977,12 +1977,10 @@ sending stay the application's job.
 ## Rating
 
 ```html
-<div class="mw-rating-container">
-  <p class="mw-rating-info">Product rating</p>
-  <div class="mw-rating mw-rating-lg" data-rating="4">
-    <i class="mw-rating-icon fas fa-thumbs-up" aria-hidden="true"></i>
-    <!-- five icons total -->
-  </div>
+<p class="mw-rating-info">Product rating</p>
+<div class="mw-rating mw-rating-lg" data-rating="4">
+  <i class="mw-rating-icon fas fa-thumbs-up" aria-hidden="true"></i>
+  <!-- five icons total -->
 </div>
 ```
 

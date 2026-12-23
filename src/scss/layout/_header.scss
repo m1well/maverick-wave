@@ -135,8 +135,6 @@ $_mark-round: radius('lg');
         }
       }
 
-      @include focus-ring;
-
       &:disabled {
         // Same treatment as every other disabled button - a theme-bound text
         // color would go dark on this always-primary surface in light mode
@@ -150,7 +148,6 @@ $_mark-round: radius('lg');
       border: none;
       padding: 0;
       cursor: pointer;
-      outline: none;
       border-radius: radius('md');
       transition: var(--mw-transition);
       height: $header-control-size;
@@ -177,11 +174,7 @@ $_mark-round: radius('lg');
         transform: translateY(0);
       }
 
-      @include focus-ring;
-
-      // `.open` is what a consumer toggling the panel by hand was told to set,
-      // so it keeps working - drop it at the next major
-      &:is(.mw-active, .open) {
+      &.mw-active {
         background: var(--mw-secondary-color);
         z-index: z-index('header-burger');
 
@@ -363,7 +356,7 @@ $_mark-round: radius('lg');
       }
 
       // Last, so the current page keeps its look while being hovered
-      &:is(.mw-active, .active, [aria-current='page']) {
+      &:is(.mw-active, [aria-current='page']) {
         color: var(--mw-header-text-color);
         background: var(--mw-header-navbar-mark);
 
@@ -373,7 +366,7 @@ $_mark-round: radius('lg');
       }
     }
 
-    &:is(.mw-active, .open) {
+    &.mw-active {
       clip-path: inset(0 0 0 0);
       visibility: visible;
 
@@ -489,7 +482,7 @@ $_mark-round: radius('lg');
         background: #{fade('header-navbar-list-active-color', 26%)};
       }
 
-      &:is(.mw-active, .active, [aria-current='page']) {
+      &:is(.mw-active, [aria-current='page']) {
         color: var(--mw-header-text-color);
         background: var(--mw-header-navbar-mark);
 
@@ -555,7 +548,6 @@ $_mark-round: radius('lg');
           :hover,
           :focus-visible,
           .mw-active,
-          .active,
           [aria-current='page']
         )
       ) {
@@ -572,19 +564,18 @@ $_mark-round: radius('lg');
       }
 
       &:hover,
-      &:is(.mw-active, .active, [aria-current='page']) {
+      &:is(.mw-active, [aria-current='page']) {
         background: transparent;
       }
 
-      &:is(.mw-active, .active, [aria-current='page'])::after,
-      :root.mw-corners-even
-        &:is(.mw-active, .active, [aria-current='page'])::after {
+      &:is(.mw-active, [aria-current='page'])::after,
+      :root.mw-corners-even &:is(.mw-active, [aria-current='page'])::after {
         content: none;
       }
     }
 
     .mw-navbar-list:not(:has(.mw-navbar-link:is(:hover, :focus-visible)))
-      .mw-navbar-link:is(.mw-active, .active, [aria-current='page']) {
+      .mw-navbar-link:is(.mw-active, [aria-current='page']) {
       anchor-name: --mw-navbar-mark;
     }
   }
@@ -634,7 +625,8 @@ $_mark-round: radius('lg');
       right: 0;
       min-height: var(--mw-header-height);
       // The bar reaches up under the status bar, its content stays below it
-      padding-top: calc(#{spacing('2')} + env(safe-area-inset-top, 0px));
+      padding-block: calc(#{spacing('1')} + env(safe-area-inset-top, 0px))
+        spacing('1');
       // Percentages of the viewport, so the content box is the page container
       padding-inline: calc((100% - var(--mw-container-width)) / 2);
       border-width: 0 0 1px;
@@ -642,6 +634,11 @@ $_mark-round: radius('lg');
       border-radius: 0;
       background: var(--mw-header-background);
       box-shadow: none;
+
+      // max-height, so a site's own logo height cannot push the bar open
+      .mw-logo img {
+        max-height: $header-control-size;
+      }
     }
 
     // The menu hangs straight from the bar, edge to edge. In the row the nav is
@@ -688,8 +685,6 @@ $_mark-round: radius('lg');
       background: var(--mw-primary-background-hover);
       border-color: var(--mw-primary-text-color);
     }
-
-    @include focus-ring;
 
     &:disabled {
       opacity: 0.6;
@@ -770,7 +765,7 @@ $_mark-round: radius('lg');
 
   // Forced colours paint the mark's fill away; the current page gets a real line
   @media (forced-colors: active) {
-    .mw-navbar-link:is(.mw-active, .active, [aria-current='page']) {
+    .mw-navbar-link:is(.mw-active, [aria-current='page']) {
       text-decoration: underline 2px;
       text-underline-offset: 0.35em;
     }

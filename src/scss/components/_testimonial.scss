@@ -12,11 +12,11 @@
   // </figure>
   .mw-testimonial {
     @include surface;
+    border: 1px solid $surface-border;
     display: flex;
     flex-direction: column;
     padding: spacing('5');
     background: var(--mw-card-background);
-    border: 1px solid var(--mw-border);
     box-shadow: var(--mw-elevation-2);
     transition: var(--mw-transition);
     @include surface-hover;

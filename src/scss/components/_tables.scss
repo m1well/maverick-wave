@@ -21,6 +21,7 @@
       font-weight: font-weight('medium');
       color: var(--mw-primary-accent-text-color);
       background: var(--mw-primary-color);
+      border-color: color-mix(in srgb, currentColor 16%, transparent);
     }
 
     // Zebra striping
@@ -43,7 +44,6 @@
     display: block;
     width: 100%;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     margin: spacing('1');
 
     .mw-table {

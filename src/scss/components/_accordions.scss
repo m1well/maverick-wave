@@ -3,7 +3,7 @@
 @layer mw.components {
   // aria-expanded on the header opens it too, for markup an application renders
   @mixin _open-header {
-    @include active {
+    &.mw-active {
       @content;
     }
 
@@ -17,7 +17,7 @@
   }
 
   @mixin _open-content {
-    @include active {
+    &.mw-active {
       @content;
     }
 
@@ -31,8 +31,8 @@
   }
 
   .mw-accordion {
-    border: 1px solid var(--mw-border);
     @include surface;
+    border: 1px solid $surface-border;
     overflow: hidden;
     margin: spacing('2');
 

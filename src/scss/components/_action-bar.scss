@@ -90,7 +90,6 @@ $_island-height: calc(var(--mw-action-bar-height) - 4px);
       transition: var(--mw-transition-fast);
 
       @include tappable;
-      @include focus-ring;
 
       > i {
         font-size: font-size('lg');

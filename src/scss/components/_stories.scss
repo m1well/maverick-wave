@@ -52,7 +52,6 @@
     cursor: pointer;
     scroll-snap-align: start;
     @include tappable;
-    @include focus-ring;
 
     &:active .mw-story-cover {
       transform: scale(0.93);

@@ -146,7 +146,6 @@
     cursor: pointer;
     text-decoration: none;
     @include tappable;
-    @include focus-ring;
     @include touch-floor(2.25rem);
   }
 

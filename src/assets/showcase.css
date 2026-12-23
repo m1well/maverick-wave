@@ -38,7 +38,7 @@
 }
 
 :root.mw-header-bar .demo-island {
-  min-height: 62px;
+  min-height: 52px;
   background: var(--mw-header-background);
   border-width: 0 0 1px;
   border-color: var(--mw-header-border);

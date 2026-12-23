@@ -4,9 +4,9 @@
   .mw-login {
     background: var(--mw-card-background);
     @include surface;
+    border: 1px solid $surface-border;
     box-shadow: var(--mw-elevation-2);
     transition: var(--mw-transition);
-    border: 1px solid var(--mw-border);
     overflow: hidden;
     width: min(340px, 100%);
     margin: spacing('2') auto;

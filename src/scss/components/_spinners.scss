@@ -6,9 +6,6 @@
   $_size-lg: 7.5rem;
 
   .mw-spinner {
-    display: inline-block;
-    position: relative;
-
     // Default spinner (circle border)
     &-border {
       width: $_size-default;

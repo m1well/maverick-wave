@@ -27,7 +27,6 @@
     scroll-snap-type: x mandatory;
     border-radius: radius('lg');
     scrollbar-width: none;
-    @include focus-ring;
 
     &::-webkit-scrollbar {
       display: none;
@@ -100,7 +99,6 @@
     transition: var(--mw-transition-fast);
     @include tappable;
     @include hit-area(6px);
-    @include focus-ring;
 
     &.mw-active {
       background: var(--mw-primary-text-color);

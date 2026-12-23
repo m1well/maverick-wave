@@ -105,10 +105,7 @@
 
       // The same shadow the scroll cue already carries: the light theme lifts
       // the photo to brightness(1.1) and pale ink alone stops holding its edge
-      h1,
-      h2,
-      h3,
-      p {
+      :is(h1, h2, h3, p) {
         text-shadow: 0 1px 4px rgb(0 0 0 / 65%);
       }
 
@@ -121,10 +118,7 @@
       .mw-calendar:not(.mw-calendar-plain) {
         color: var(--mw-text-color);
 
-        h1,
-        h2,
-        h3,
-        p {
+        :is(h1, h2, h3, p) {
           text-shadow: none;
         }
       }

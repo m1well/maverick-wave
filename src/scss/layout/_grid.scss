@@ -11,9 +11,7 @@
 // in `mw.layout`, the reveal cycle in `mw.utilities`, and a Sass variable declared
 // inside an `@layer` block is local to it.
 $column-steps: (
-  2: (
-    ('sm', 2, null),
-  ),
+  2: (('sm', 2, null),),
   3: (
     ('sm', 2, null),
     ('md', 3, null),
@@ -31,9 +29,7 @@ $column-steps: (
 );
 
 $_column-steps-lg: (
-  2: (
-    ('sm', 2, '9'),
-  ),
+  2: (('sm', 2, '9'),),
   3: (
     ('sm', 2, '7'),
     ('lg', 3, '9'),

@@ -17,7 +17,6 @@
     appearance: none;
     padding: 0;
     @include tappable;
-    @include focus-ring;
 
     &:active {
       transform: scale(0.95);
@@ -48,8 +47,7 @@
       font-size: font-size('md');
     }
 
-    &.mw-active &-slider,
-    &.active &-slider {
+    &.mw-active &-slider {
       left: 35px;
     }
 
@@ -64,13 +62,11 @@
 
     // Both icons in the markup, for an inline SVG the script cannot swap by class
     &-sun,
-    &.mw-active &-moon,
-    &.active &-moon {
+    &.mw-active &-moon {
       display: none;
     }
 
-    &.mw-active &-sun,
-    &.active &-sun {
+    &.mw-active &-sun {
       display: block;
     }
   }

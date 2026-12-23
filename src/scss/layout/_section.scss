@@ -257,7 +257,6 @@
       transition-duration: var(--mw-duration-instant);
     }
 
-    @include focus-ring;
     @include tappable;
     // It sits under the floor on its own, in a strip that scrolls sideways
     // under the thumb - a near miss here costs a jump, not just a retry

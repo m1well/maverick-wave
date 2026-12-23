@@ -28,7 +28,6 @@
     font-family: inherit;
     font-size: inherit;
 
-    @include focus-ring;
     @include tappable;
 
     &:active:not(:disabled) {
@@ -58,7 +57,7 @@
     &:hover:not(:disabled) {
       background: var(--mw-primary-color-hover);
     }
-    @include active(':not(:disabled)') {
+    &.mw-active:not(:disabled) {
       background: var(--mw-primary-color-hover);
       border: 1px solid var(--mw-primary-color);
     }
@@ -72,7 +71,7 @@
     &:hover:not(:disabled) {
       background: var(--mw-secondary-color-hover);
     }
-    @include active(':not(:disabled)') {
+    &.mw-active:not(:disabled) {
       background: var(--mw-secondary-color-hover);
       border: 1px solid var(--mw-secondary-color);
     }
@@ -87,7 +86,7 @@
     &:hover:not(:disabled) {
       background: var(--mw-danger-color-hover);
     }
-    @include active(':not(:disabled)') {
+    &.mw-active:not(:disabled) {
       background: var(--mw-danger-color-hover);
       border: 1px solid var(--mw-danger-color);
     }
@@ -101,7 +100,7 @@
     &:hover:not(:disabled) {
       background: var(--mw-success-color-hover);
     }
-    @include active(':not(:disabled)') {
+    &.mw-active:not(:disabled) {
       background: var(--mw-success-color-hover);
       border: 1px solid var(--mw-success-color);
     }
@@ -119,7 +118,7 @@
     &:active:not(:disabled) {
       box-shadow: inset 0 2px 5px color-mix(in srgb, #000 25%, transparent);
     }
-    @include active(':not(:disabled)') {
+    &.mw-active:not(:disabled) {
       background-size: 100% 100%;
       color: var(--mw-primary-accent-text-color);
     }
@@ -141,7 +140,7 @@
         color: var(--mw-#{$name}-accent-text-color);
       }
 
-      @include active(':not(:disabled)') {
+      &.mw-active:not(:disabled) {
         @include btn-fill-sweep($tone: var(--mw-#{$name}-color));
         background-size: 100% 100%;
         border-color: var(--mw-#{$name}-color);
@@ -190,7 +189,7 @@
       background: var(--mw-primary-background-hover);
     }
 
-    @include active(':not(:disabled)') {
+    &.mw-active:not(:disabled) {
       background: var(--mw-primary-background);
       color: var(--mw-primary-text-color);
     }
@@ -350,8 +349,6 @@
     color: inherit;
     text-align: inherit;
     cursor: pointer;
-
-    @include focus-ring;
 
     &:disabled {
       cursor: not-allowed;

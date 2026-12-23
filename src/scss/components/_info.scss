@@ -108,8 +108,6 @@
   a.mw-info,
   button.mw-info {
     cursor: pointer;
-
-    @include focus-ring;
   }
 
   // A ring and not the border or the fill: the colour variants own both

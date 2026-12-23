@@ -56,7 +56,7 @@ $glare: linear-gradient(
     width: 100%;
     container-type: inline-size;
 
-    @include active {
+    &.mw-active {
       > .mw-device-screen > :is(img, video) {
         @include tour;
       }
@@ -67,7 +67,6 @@ $glare: linear-gradient(
   // so it takes the button reset and nothing of the button look.
   button.mw-device {
     @include tappable;
-    @include focus-ring;
     appearance: none;
     padding: 0;
     border: 0;
@@ -81,7 +80,7 @@ $glare: linear-gradient(
       translate: 0 1px;
     }
 
-    @include active {
+    &.mw-active {
       > .mw-device-screen::after {
         opacity: 0;
       }

@@ -12,7 +12,7 @@
   .mw-panel {
     background: var(--mw-card-background);
     @include surface(2px);
-    border: 2px solid var(--mw-border);
+    border: 2px solid $surface-border;
     overflow: hidden;
     display: flex;
     flex-direction: column;

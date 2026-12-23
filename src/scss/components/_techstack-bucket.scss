@@ -2,10 +2,6 @@
 
 @layer mw.components {
   .mw-techstack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: spacing('4');
-
     // Base item
     &-item {
       display: inline-flex;

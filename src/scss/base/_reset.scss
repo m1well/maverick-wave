@@ -66,7 +66,6 @@
     color: var(--mw-text-muted-color);
     transition: var(--mw-transition);
     @include tappable;
-    @include focus-ring(2px);
   }
 
   ul {
@@ -106,8 +105,8 @@
     font-family: inherit;
   }
 
-  // A control the framework has no component for - a bare <summary>, a
-  // contenteditable, an element carrying tabindex - still gets a ring.
+  // The ring for every control. A component only sets its own where it has to
+  // sit inside, in another colour, or on another element than the focused one.
   :focus-visible {
     outline: var(--mw-focus-ring-width) solid var(--mw-focus-ring-color);
     outline-offset: var(--mw-focus-ring-offset);

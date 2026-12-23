@@ -234,7 +234,6 @@ $_topbar-height: 3.5rem;
     transition: var(--mw-transition-fast);
     @include tappable;
     @include touch-floor;
-    @include focus-ring;
 
     > i,
     > svg {
@@ -258,7 +257,7 @@ $_topbar-height: 3.5rem;
       background: var(--mw-app-nav-active-background);
     }
 
-    @include active {
+    &.mw-active {
       color: var(--mw-app-nav-active-color);
       background: var(--mw-app-nav-active-background);
     }
@@ -397,7 +396,6 @@ $_topbar-height: 3.5rem;
     @include touch-floor {
       min-width: $touch-target;
     }
-    @include focus-ring;
 
     &:hover {
       background: var(--mw-gray-background);
@@ -594,7 +592,7 @@ $_topbar-height: 3.5rem;
       }
     }
 
-    @include active {
+    &.mw-active {
       color: var(--mw-primary-text-color);
 
       > :is(i, svg, .mw-icon) {
@@ -658,8 +656,7 @@ $_topbar-height: 3.5rem;
   @media (forced-colors: active) {
     :is(.mw-app-nav-link, .mw-app-tabbar-item):is(
         [aria-current='page'],
-        .mw-active,
-        .active
+        .mw-active
       ):not(:focus-visible) {
       outline: 2px solid;
       outline-offset: -2px;

@@ -47,7 +47,6 @@ $_segment-on: ':is([aria-pressed="true"], [aria-checked="true"], [aria-selected=
         [aria-disabled='true'],
         :has(> input:disabled),
         .mw-active,
-        .active,
         #{$_segment-on}
       ) {
       color: var(--mw-text-color);
@@ -70,7 +69,7 @@ $_segment-on: ':is([aria-pressed="true"], [aria-checked="true"], [aria-selected=
     }
 
     // The state from ARIA or from a native radio inside, as much as from the class
-    @include active() {
+    &.mw-active {
       background: var(--mw-primary-color);
       border-color: var(--mw-primary-text-color);
       color: var(--mw-primary-accent-text-color);
@@ -93,7 +92,7 @@ $_segment-on: ':is([aria-pressed="true"], [aria-checked="true"], [aria-selected=
 
   // Secondary tone for a switch that is not the primary decision on the form
   .mw-segmented-secondary .mw-segmented-item {
-    @include active() {
+    &.mw-active {
       background: var(--mw-secondary-color);
       border-color: var(--mw-secondary-text-color);
       color: var(--mw-secondary-accent-text-color);
@@ -156,7 +155,7 @@ $_segment-on: ':is([aria-pressed="true"], [aria-checked="true"], [aria-selected=
 
   // Forced colours drop the fill that is the whole state
   @media (forced-colors: active) {
-    .mw-segmented-item:is(.mw-active, .active),
+    .mw-segmented-item.mw-active,
     .mw-segmented-item#{$_segment-on} {
       forced-color-adjust: none;
       background: Highlight;

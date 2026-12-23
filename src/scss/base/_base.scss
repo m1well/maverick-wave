@@ -366,6 +366,7 @@
       --mw-dark-text-muted-color: #{muted(0.82)};
       --mw-light-text-muted-color: #{muted(0.4)};
       --mw-focus-ring-width: 3px;
+      --_hairline: 100%;
 
       // A step past the default ink floors in both directions
       @each $name

@@ -78,7 +78,7 @@
         display: block;
       }
 
-      @include active() {
+      &.mw-active {
         transform: translateX(0);
       }
     }
