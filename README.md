@@ -505,8 +505,8 @@ have no use for the marketing components (`blog-post`, `gallery`,
 @use 'maverick-wave/src/scss/utilities';
 ```
 
-A typical application subset like the one above compiles to roughly 129 kB raw /
-20 kB gzipped, against 518 kB / 72 kB for the full build.
+A typical application subset like the one above compiles to roughly 149 kB raw /
+23 kB gzipped, against 483 kB / 71 kB for the full build.
 
 > **`base` is not optional.** It carries the `:root` custom properties - without
 > it every component renders without colors. If you bring your own reset, use

@@ -48,17 +48,17 @@ Load the one you need - do not read them all up front.
 />
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/maverick-wave@6/maverick-wave.min.css"
+  href="https://cdn.jsdelivr.net/npm/maverick-wave@7/maverick-wave.min.css"
 />
 <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 />
 ...
-<script src="https://cdn.jsdelivr.net/npm/maverick-wave@6/maverick-wave.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maverick-wave@7/maverick-wave.min.js"></script>
 ```
 
-`@6` keeps this snippet current; in a real project pin the exact version so a
+`@7` keeps this snippet current; in a real project pin the exact version so a
 build stays reproducible. The JS file is optional and only for
 server-rendered/static pages - see below. `viewport-fit=cover` is not optional -
 see pitfall 31.
@@ -76,10 +76,10 @@ Or from the npm package via SCSS: `@use 'maverick-wave/src/scss/main';`
 belongs in `src/index.html` there, with `viewport-fit=cover` just the same.
 
 **`main-lean` for a page that uses a handful of components.** The full build is
-~72 kB gzipped and carries every component. `main-lean` is the same framework
-without the components - tokens, reset, typography, layout (app shell, bento and
-stack included), utilities, plus the tooltip and the hero badge the layout itself
-uses - and the components come in one by one next to it:
+~71 kB gzipped and carries every component except the occasions. `main-lean` is
+the same framework without the components - tokens, reset, typography, layout
+(app shell, bento and stack included), utilities, plus the tooltip and the hero
+badge the layout itself uses - and the components come in one by one next to it:
 
 ```scss
 @use 'maverick-wave/src/scss/main-lean' with (
@@ -89,8 +89,8 @@ uses - and the components come in one by one next to it:
 @use 'maverick-wave/src/scss/components/cards';
 ```
 
-That lands at ~19 kB gzipped plus what the components add (buttons, cards and
-modals ≈ 22 kB in total). The configuration goes on `main-lean`, not on the
+That lands at ~22 kB gzipped plus what the components add (buttons, cards and
+modals ≈ 27 kB in total). The configuration goes on `main-lean`, not on the
 component imports.
 
 > **Never load `maverick-wave.min.js` in a SPA.** Everything in it is wired up
@@ -138,23 +138,16 @@ system monospace stack behind it. Load a font yourself and either set the three
 
 ### State classes
 
-Since 4.0.0 there is one spelling for "this one is on": **`mw-active`**. It
-works on every component that previously wanted a bare `active` - accordion,
-tabs, navbar link, timeline step, image slider, button, theme toggle, segmented
-control - alongside gallery dot, stepper and kanban composer, which used it all
-along. Write `mw-active` and stop looking things up.
-
-The unprefixed `active` is still styled everywhere it used to be, so existing
-markup keeps working, but it is deprecated. The shipped `main.js` clears both
-when it switches a state off, precisely so a stale `active` in the HTML cannot
-leave a second tab lit.
+There is one spelling for "this one is on": **`mw-active`**, on every component
+from the accordion to the open mobile nav. The unprefixed `active` and `open`
+are gone since 7.0 - markup that still carries them simply looks switched off.
 
 The classes that mean something _other_ than "on" keep their own names:
 
 | Component                                     | State class                                              |
 | --------------------------------------------- | -------------------------------------------------------- |
-| Anything switchable, "on"                     | `mw-active` (`active` deprecated)                        |
-| Burger button + navbar panel                  | `open` (no prefix), plus `mw-nav-open` on `<body>`       |
+| Anything switchable, "on"                     | `mw-active`                                              |
+| Burger button + navbar panel                  | `mw-active` on both, plus `mw-nav-open` on `<body>`      |
 | Stepper indicator / label / connector / step  | `mw-active`, `mw-done`                                   |
 | Checkbox list item (`li`)                     | `mw-selected`                                            |
 | Calendar day, picked                          | `mw-selected`                                            |
@@ -362,7 +355,8 @@ colours) · `mw-stat` (+ `-label`, `-value`, `-unit`, `-footer`,
 
 **Occasions** `mw-occasion-snow` and nine more on `<html>` or a single surface
 (+ `mw-occasion-scroll`, `mw-occasion-sm` / `-lg`, `mw-occasion-spot`,
-`mw-occasion-skip`); scheduled by `src/js/occasions.js` in the `<head>`
+`mw-occasion-skip`); a bundle of its own, `maverick-wave-occasions.min.css` and
+`.min.js`, the script in the `<head>`
 
 **Navigation** `mw-header` (an island; + `mw-header-reveal`, `mw-header-keep`) +
 `mw-navbar` · `mw-header-btn` / `mw-profile-btn` · `mw-breadcrumbs` · `mw-pagination` (+ `-pages`, `-page`, `-gap`,
@@ -480,7 +474,8 @@ flex, display, text
     `mw-input-sm` and `mw-select-sm` the same, `mw-textarea-sm` 2.5rem, and a
     tab, a calendar day, `mw-section-btn`, list rows / menu items / pager pages /
     accordion headers 42px. Controls in `mw-header` are the exception: they
-    stay at 38px (`$header-control-size`), under the 42px logo.
+    stay at 38px (`$header-control-size`), next to a 42px logo - 38px in the
+    flat bar.
     `mw-btn-mini` keeps its 18px circle - it sits in tag rows and table cells
     where a bigger one would shift the layout - and grows its _hit area_ to 28px
     via a pseudo-element, and `mw-kanban-action` does the same - its 32px box
@@ -631,11 +626,13 @@ flex, display, text
     framework sets `width: 100%` on its own containers already; and a container
     scopes CSS counters, so a heading inside a card cannot read a counter that
     counts the cards and shows 0.
-33. **A scheduled occasion needs `src/js/occasions.js` in the `<head>`.**
-    `data-mw-occasions` on `<html>` does nothing without it - main.js only
-    plays the intro, the particles and, where the browser has no scroll
-    timelines, the arrival on the cards. Late classes would shift every card by
-    the room an occasion adds above it, which is why the choice moved there.
+33. **An occasion needs its own two files since 7.0.** The main bundle has
+    neither the drawings nor the script: load `maverick-wave-occasions.min.css`
+    next to it and `maverick-wave-occasions.min.js` in the `<head>`. Without the
+    CSS the `mw-occasion-*` classes draw nothing; without the script
+    `data-mw-occasions`, the intro and the particles do nothing. In the `<head>`
+    because late classes would shift every card by the room an occasion adds
+    above it.
 34. **A modal is a `<dialog>` - the overlay div is gone since 6.0** (mw-modal-overlay,
     its -open state class and the -backdrop child). `showModal()` brings
     Escape, the focus trap and the inert page; `data-mw-modal` and

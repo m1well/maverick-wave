@@ -23,7 +23,7 @@ accordion FAQ.
 
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/maverick-wave@6/maverick-wave.min.css"
+      href="https://cdn.jsdelivr.net/npm/maverick-wave@7/maverick-wave.min.css"
     />
     <link
       rel="stylesheet"
@@ -493,7 +493,7 @@ accordion FAQ.
       </div>
     </dialog>
 
-    <script src="https://cdn.jsdelivr.net/npm/maverick-wave@6/maverick-wave.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/maverick-wave@7/maverick-wave.min.js"></script>
   </body>
 </html>
 ```

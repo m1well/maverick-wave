@@ -331,7 +331,8 @@ export class FaqComponent {
 
 ## Tabs
 
-`data-tab`/`id` pairing is only for the shipped script - bind `active` instead.
+`data-tab`/`id` pairing is only for the shipped script - bind `mw-active`
+instead.
 
 ```html
 <div class="mw-tabs mw-tabs-pills">
@@ -359,7 +360,7 @@ export class FaqComponent {
 
 ## Header with mobile navigation
 
-The panel needs `open` on **both** the burger button and the navbar, plus
+The panel needs `mw-active` on **both** the burger button and the navbar, plus
 `mw-nav-open` on the `<body>` - the scrim, the scroll lock and the rules that
 hold the bar and the burger in place all key off that one class, and nothing in
 the template can reach the body element. Close it on every navigation.
@@ -378,7 +379,10 @@ the template can reach the body element. Close it on every navigation.
         </div>
 
         <div class="mw-header-actions">
-          <nav class="mw-navbar mw-navbar-medium" [class.open]="menuOpen()">
+          <nav
+            class="mw-navbar mw-navbar-medium"
+            [class.mw-active]="menuOpen()"
+          >
             <ul class="mw-navbar-list">
               @for (item of nav; track item.path) {
                 <li class="mw-navbar-item">
@@ -407,7 +411,7 @@ the template can reach the body element. Close it on every navigation.
             aria-label="Menu"
             aria-controls="main-nav"
             [attr.aria-expanded]="menuOpen()"
-            [class.open]="menuOpen()"
+            [class.mw-active]="menuOpen()"
             (click)="menuOpen.set(!menuOpen())"
           >
             <span class="mw-menu-btn-burger"></span>

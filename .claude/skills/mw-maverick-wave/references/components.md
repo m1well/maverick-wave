@@ -690,16 +690,15 @@ The header is a `<button>` - it is the control that opens the panel, and a
 question is a `<span>` and the header carries the type itself; a nested `h3`
 still renders the same, for markup written before 4.12.
 
-Open state = `mw-active` on header **and** content (bare `active` still works
-but is deprecated). The icon rotates via the **header** state - putting the
-class on the icon instead does nothing. Content taller than 500px scrolls.
-The `mw-accordion-content-inner` wrapper is required and not decoration: the
-panel opens by animating a grid row and that wrapper is the row, so content
-placed straight into `mw-accordion-content` never collapses when closed.
-Toggling is JS - see `references/javascript.md`; the shipped script keeps
-`aria-expanded` in step when the header is a button. `aria-expanded="true"` on
-the header opens the content after it on its own, without `mw-active` - for
-markup an application renders.
+Open state = `mw-active` on header **and** content. The icon rotates via the
+**header** state - putting the class on the icon instead does nothing. Content
+taller than 500px scrolls. The `mw-accordion-content-inner` wrapper is required
+and not decoration: the panel opens by animating a grid row and that wrapper is
+the row, so content placed straight into `mw-accordion-content` never collapses
+when closed. Toggling is JS - see `references/javascript.md`; the shipped script
+keeps `aria-expanded` in step when the header is a button.
+`aria-expanded="true"` on the header opens the content after it on its own,
+without `mw-active` - for markup an application renders.
 
 **Without a script**: an item written as `<details>` is opened and closed by
 the browser, announced by it and reachable by keyboard, so a SPA that cannot
@@ -2076,8 +2075,7 @@ schedulable time axes.
 </div>
 ```
 
-The current step gets `mw-active` (bare `active` still works but is
-deprecated). Any card fits into the content wrapper.
+The current step gets `mw-active`. Any card fits into the content wrapper.
 
 `mw-timeline-compact` is the third shape, for an activity feed or an audit log:
 a dot and a time per line, as many lines as there are, no entrance to wait for.
@@ -2500,7 +2498,7 @@ caption and the dots are siblings of `mw-gallery`.
 ```
 
 Control grids: `mw-image-slider-controls-grid-2`, `-grid-3`. Visible overlay and
-current button carry `active`. `mw-image-slider` is its own query container
+current button carry `mw-active`. `mw-image-slider` is its own query container
 (`mw-slider`): the three heights (250 / 320 / 370px) and the control columns
 switch at 420px and 560px of slider width, because the slider caps at 600px and
 past a tablet the viewport says nothing about the room it has.
@@ -2935,9 +2933,11 @@ everybody should read.
 
 Seasonal decoration on every surface, switched by one class on `<html>`:
 `mw-occasion-snow`, `-christmas`, `-newyear`, `-spring`, `-easter`, `-summer`,
-`-autumn`, `-football`, `-birthday`, `-anniversary`. Module
-`components/occasions`, about 9 kB gzipped - mostly inline SVG, so the CSP's
-`img-src` has to allow `data:`.
+`-autumn`, `-football`, `-birthday`, `-anniversary`. Not in the main bundle
+since 7.0: load `maverick-wave-occasions.min.css` (about 9 kB gzipped) next to
+it, or `components/occasions` in SCSS, and `maverick-wave-occasions.min.js` for
+all that moves. The drawings are inline SVG, so the CSP's `img-src` has to allow
+`data:`.
 
 - **Surfaces**: `mw-card`, `mw-panel`, `mw-testimonial`, unless nested in one
   another; anything else opts in with `mw-occasion-spot`, one opts out with
@@ -2950,18 +2950,18 @@ Seasonal decoration on every surface, switched by one class on `<html>`:
 - **One surface only**: the effect class on the surface itself
   (`<div class="mw-card mw-occasion-easter mw-occasion-lg">`), size and scroll
   too. It skips the site's occasion; intro and particles stay off.
-- `mw-occasion-scroll`: pieces land as their surface scrolls in, main.js adds
+- `mw-occasion-scroll`: pieces land as their surface scrolls in, the script adds
   particles scrubbed by the page scroll. Without scroll timelines (Firefox
-  before 159, Safari before 26) main.js drives both: an observer plays the
+  before 159, Safari before 26) it drives both: an observer plays the
   arrival once a surface enters, and the particles are paused animations parked
   at the scroll progress it writes. Firefox 159 keeps the script for the
   particles: it runs every lap over the whole page instead of sharing the
-  scroll out, so main.js asks the engine (`scrollSharesLaps()`), not the
+  scroll out, so the script asks the engine (`scrollSharesLaps()`), not the
   version. `mw-occasion-waiting`, `-arriving` and
   `mw-occasion-driven` are set by the script, never by the markup.
 - `mw-occasion-sm` / `-lg` set `--mw-occasion-scale` (0.88 / 1.1, piece size)
   and `--mw-occasion-amount` (0.55 / 1.3: snow depth, drips, baubles,
-  particles). main.js reads the amount from CSS - any value set there counts.
+  particles). The script reads the amount from CSS - any value set there counts.
 - `data-mw-occasion-intro`: five seconds over the page, once per visit; the
   value `preview` plays on every load. Click-through, gone on any input.
 - `--mw-occasion-color-1..5` colour confetti, bunting and balloons,
@@ -2969,9 +2969,8 @@ Seasonal decoration on every surface, switched by one class on `<html>`:
 - Reduced motion: static only. Save-Data: no intro.
 
 **Scheduled**: the entries go on `<html>` as `data-mw-occasions`, and
-`src/js/occasions.js` - a classic script in `<head>` - sets today's classes
-before the first paint. main.js does not schedule; without the head script
-the attribute does nothing.
+`maverick-wave-occasions.min.js` - a classic script in `<head>` - sets today's
+classes before the first paint. Without it the attribute does nothing.
 
 ```json
 [
@@ -2989,7 +2988,7 @@ the attribute does nothing.
 
 Local days, `until` included; `yearly` keeps month and day and may run over
 New Year; the shortest active window wins; unknown effects are skipped.
-Preview on any page with main.js:
+Preview on any page with the occasions bundle:
 `?mw-occasion=autumn&mw-occasion-size=lg&mw-occasion-scroll&mw-occasion-intro`.
 
 ## Overlay button

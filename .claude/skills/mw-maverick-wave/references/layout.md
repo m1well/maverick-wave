@@ -127,17 +127,17 @@ structure - its children are styled through descendant selectors:
   `mw-navbar-link`. The scroll spy only moves the mark between links into the
   page itself, so on a site with several pages that mark stays.
 - Below the breakpoint the list becomes a card under the island, and
-  `mw-menu-btn` appears. Opening it means `open` on **both** `mw-menu-btn` and
-  `mw-navbar`, `mw-nav-open` on the `<body>`, and `aria-expanded` on the button -
-  below the breakpoint it is the only route to the navigation, so it has to be a
-  real `<button>`, not a `<div>`.
+  `mw-menu-btn` appears. Opening it means `mw-active` on **both** `mw-menu-btn`
+  and `mw-navbar`, `mw-nav-open` on the `<body>`, and `aria-expanded` on the
+  button - below the breakpoint it is the only route to the navigation, so it
+  has to be a real `<button>`, not a `<div>`.
 - `mw-nav-open` is the state the scrim, the scroll lock and the rules that hold
   the bar and the burger in place all key off. A class the script sets, not
-  `:has(.mw-navbar.open)`: the burger is the control that closes the panel, and
-  it cannot wait for a selector that has to re-match the document from a class
-  change several levels down. Forget it and the panel opens without a scrim, the
-  page behind it still scrolls, and on a `mw-header-reveal` bar the burger sits a
-  header height below the panel it belongs to.
+  `:has(.mw-navbar.mw-active)`: the burger is the control that closes the panel,
+  and it cannot wait for a selector that has to re-match the document from a
+  class change several levels down. Forget it and the panel opens without a
+  scrim, the page behind it still scrolls, and on a `mw-header-reveal` bar the
+  burger sits a header height below the panel it belongs to.
 - The rows stack inside the card, the current one marked as in the row. From
   `sm` they turn into a wrapping row of pills, so a wide screen below the
   collapse breakpoint does not get a tall card with four links in its left
@@ -145,8 +145,7 @@ structure - its children are styled through descendant selectors:
 - The current link carries the mark: the surface signature at link size, a fill
   with the two corner arcs. Where anchor positioning exists one mark glides to
   the link under the pointer or the keyboard focus and back; without it each
-  link paints its own. The class is `mw-active` (bare `active` still works but
-  is deprecated).
+  link paints its own. The class is `mw-active`.
 - `mw-profile-btn` is the signed-in pill, next to or instead of the login button:
 
 ```html
@@ -163,7 +162,7 @@ same height as the login and burger buttons.
 - `mw-header-btn` is the round icon control beside it - search, notifications,
   a command palette - with the same border, hover and focus. It works on a
   `<button>` and on a dropdown's `<summary>`. Like every control in the
-  header it stays 38px on touch too, under the 42px logo:
+  header it stays 38px on touch too:
 
 ```html
 <button
@@ -202,8 +201,9 @@ docks into the island over the first 160px of scroll; without scroll timelines
 (older Safari, Firefox before 159) or under reduced motion it is the island from
 the start.
 `mw-header-bar` on `<html>` brings back the flat bar: full width, fixed at the
-top, 62px plus the top safe area, which it fills in its own colour, no docking. `mw-header-reveal` still rides it in, as before the
-island.
+top, 52px plus the top safe area, which it fills in its own colour, no docking.
+The logo is capped at 38px there, 42px on the island. `mw-header-reveal` still
+rides it in, as before the island.
 
 **Reveal on scroll.** `mw-header-reveal` keeps the header above the screen and
 rides it in over the first 420px of scroll - for a page that opens on a
